@@ -1,0 +1,39 @@
+# XcodeGen project file. The GitHub build turns this into an Xcode project,
+# so you never need to open Xcode yourself.
+name: TestBench
+options:
+  bundleIdPrefix: dev.wristlink
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  TestBench:
+    type: application
+    platform: iOS
+    sources:
+      - TestBench
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.wristlink.testbench
+        TARGETED_DEVICE_FAMILY: "1"
+        ENABLE_BITCODE: NO
+    info:
+      path: Support/Info.plist
+      properties:
+        CFBundleDisplayName: Test Bench
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIBackgroundModes:
+          - audio
+          - voip
+        NSMicrophoneUsageDescription: Fake calls never use the microphone. iOS may still ask because the app uses the call screen.
+    scheme: {}
